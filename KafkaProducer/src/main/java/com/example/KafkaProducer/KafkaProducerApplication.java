@@ -7,8 +7,19 @@ import
 import org.springframework.context.annotation.Bean;
 import org.springframework.kafka.config.TopicBuilder;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
 @SpringBootApplication
+@RestController
 public class KafkaProducerApplication {
+	private final KafkaTemplate<String, String> template;
+	public KafkaProducerApplication(KafkaTemplate<String, String>
+											template) {
+		this.template = template;
+	}
+
 	public static void main(String[] args) {
 		SpringApplication.run(KafkaProducerApplication.class, args);
 	}
@@ -20,10 +31,15 @@ public class KafkaProducerApplication {
 				.build();
 	}
 	@Bean
-	public ApplicationRunner runner(KafkaTemplate<String, String>
-											template) {
+	public ApplicationRunner runner() {
 		return args -> {
-			template.send("topic1", "producer message");
+			System.out.println("Producer is working");
 		};
+	}
+
+	@PostMapping("/send")
+	public void send(@RequestParam String msg) {
+		template.send("topic1", msg);
+		System.out.println("Send: " + msg);
 	}
 }
