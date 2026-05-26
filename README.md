@@ -1,0 +1,1 @@
+Simple springboot application using kafka & RabbitMQ

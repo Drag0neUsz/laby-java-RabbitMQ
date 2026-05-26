@@ -18,8 +18,13 @@ public class KafkaConsumerApplication {
 				.replicas(1)
 				.build();
 	}
-	@KafkaListener(id = "myId", topics = "topic1")
-	public void listen(String in) {
-		System.out.println(in);
+	@KafkaListener(id = "consumer1", topics = "oba")
+	public void listen1(String in) {
+		System.out.println("Consumer 1: " + in);
+	}
+
+	@KafkaListener(id = "consumer2", topics = {"oba", "tylko2"})
+	public void listen2(String in) {
+		System.out.println("Consumer 2: " + in);
 	}
 }

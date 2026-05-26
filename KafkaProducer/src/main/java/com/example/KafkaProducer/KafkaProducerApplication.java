@@ -38,8 +38,8 @@ public class KafkaProducerApplication {
 	}
 
 	@PostMapping("/send")
-	public void send(@RequestParam String msg) {
-		template.send("topic1", msg);
-		System.out.println("Send: " + msg);
+	public void send(@RequestParam String msg, @RequestParam(defaultValue = "topic1") String topic) {
+		template.send(topic, msg);
+		System.out.println("Send to " + topic + ": " + msg);
 	}
 }
